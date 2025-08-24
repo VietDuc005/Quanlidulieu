@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống quản lý dữ liệu</title>
+    <link rel="stylesheet" href="quanlidulieu.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 Hệ thống quản lý dữ liệu</h1>
+            <p>Quản lý thông tin đăng ký và gia hạn một cách dễ dàng</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="openAddModal()">
+                ➕ Thêm mới
+            </button>
+            <input type="text" class="search-box" id="searchInput" placeholder="🔍 Tìm kiếm theo email hoặc dữ liệu..." onkeyup="searchTable()">
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRecords">0</div>
+                    <div class="stat-label">Tổng bản ghi</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="renewedCount">0</div>
+                    <div class="stat-label">Đã gia hạn</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="notRenewedCount">0</div>
+                    <div class="stat-label">Chưa gia hạn</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Email</th>
+                        <th>Gia hạn</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal thêm/sửa -->
+    <div id="dataModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Thêm dữ liệu mới</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="dataForm">
+                    <div class="form-group">
+                        <label for="dataValue">Dữ liệu:</label>
+                        <input type="text" id="dataValue" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerDate">Ngày đăng ký:</label>
+                        <input type="text" id="registerDate" placeholder="dd/mm hoặc dd/mm/yyyy" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="renewal">Gia hạn:</label>
+                        <select id="renewal" required>
+                            <option value="0">Chưa gia hạn</option>
+                            <option value="1">Đã gia hạn</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-success" onclick="saveData()">💾 Lưu</button>
+                <button class="btn" onclick="closeModal()" style="background: #6c757d; color: white;">❌ Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="quanlidulieu.js"></script> 
+</body>
+</html>
